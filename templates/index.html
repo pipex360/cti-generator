@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTI Generator - Generador de Memorias Descriptivas</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1F3A5F, #2E5C8A);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .navbar h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .navbar .subtitle {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #1F3A5F, #2E5C8A);
+            color: white;
+            padding: 0.85rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .card-header:hover {
+            filter: brightness(1.1);
+        }
+
+        .card-header .toggle {
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+
+        .card-header.collapsed .toggle {
+            transform: rotate(-90deg);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            transition: max-height 0.3s ease;
+        }
+
+        .card-body.collapsed {
+            display: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.6rem 0.8rem;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #2E5C8A;
+            box-shadow: 0 0 0 3px rgba(46, 92, 138, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Tablas dinámicas */
+        .dynamic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        .dynamic-table th {
+            background: #f8f9fa;
+            padding: 0.5rem;
+            text-align: left;
+            font-size: 0.8rem;
+            color: #666;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .dynamic-table td {
+            padding: 0.4rem;
+        }
+
+        .dynamic-table input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+
+        .dynamic-table input:focus {
+            outline: none;
+            border-color: #2E5C8A;
+        }
+
+        .btn-add {
+            background: #e8f0fe;
+            color: #2E5C8A;
+            border: 1.5px dashed #2E5C8A;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background: #d0e1f9;
+        }
+
+        .btn-remove {
+            background: #fee;
+            color: #c00;
+            border: none;
+            padding: 0.4rem 0.7rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-remove:hover {
+            background: #fcc;
+        }
+
+        /* Etapas */
+        .etapa-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .etapa-card .etapa-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .etapa-card input.etapa-titulo {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1.5px solid #ddd;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        /* Botones principales */
+        .actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            padding: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1F3A5F, #2E5C8A);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #ddd;
+            border-top: 4px solid #2E5C8A;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #333;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+        }
+
+        .toast.error { background: #dc3545; }
+        .toast.success { background: #28a745; }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .container { padding: 0 0.5rem; }
+            .navbar { padding: 0.8rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div>
+        <h1>CTI Generator</h1>
+        <div class="subtitle">Generador de Memorias Descriptivas - Calificacion Tecnica Industrial</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Acciones rápidas -->
+    <div class="actions">
+        <button class="btn btn-secondary" onclick="cargarEjemplo()">Cargar Ejemplo</button>
+        <button class="btn btn-primary" onclick="generarDocumento()">Generar Documento .docx</button>
+    </div>
+
+    <!-- 1. Datos Empresa -->
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+            1. Datos de la Empresa
+            <span class="toggle">&#9660;</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombre / Razon Social</label>
+                    <input type="text" id="empresa_nombre" placeholder="Ej: JONGCHUNE YU">
+                </div>
+                <div class="form-group">
+                    <label>RUT</label>
+                    <input type="text" id="empresa_rut" placeholder="Ej: 23.043.960-5">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Direccion</label>
+                    <input type="text" id="empresa_direccion" placeholder="Ej: Camino Santa Marta N 621">
+                </div>
+                <div class="form-group">
+                    <label>Comuna</label>
+                    <input type="text" id="empresa_comuna" placeholder="Ej: Maipu">
+                </div>
+            </div>
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Region</label>
+                    <input type="text" id="empresa_region" placeholder="Ej: Region Metropolitana">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Actividad e Instalación -->
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+            2. Actividad e Instalacion
+            <span class="toggle">&#9660;</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Actividad Principal</label>
+                    <input type="text" id="actividad_principal" placeholder="Ej: Fabrica de cajas de carton">
+                </div>
+            </div>
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Descripcion de la Actividad</label>
+                    <textarea id="descripcion_actividad" rows="3" placeholder="Descripcion detallada de la actividad proyectada..."></textarea>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Codigo Documento</label>
+                    <input type="text" id="codigo_documento" placeholder="Ej: CI: 20250322-122">
+                </div>
+                <div class="form-group">
+                    <label>Personal Total (aprox)</label>
+                    <input type="number" id="personal_total" placeholder="Ej: 40">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Superficie Terreno</label>
+                    <input type="text" id="superficie_terreno" placeholder="Ej: 12.305,00 m2">
+                </div>
+                <div class="form-group">
+                    <label>Superficie Construida</label>
+                    <input type="text" id="superficie_construida" placeholder="Ej: 3.562,09 m2">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Coordenadas GPS</label>
+                    <input type="text" id="coordenadas_gps" placeholder="Ej: -33.533052, -70.753426">
+                </div>
+            </div>
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Descripcion de Ubicacion</label>
+                    <textarea id="descripcion_ubicacion" rows="2" placeholder="Descripcion del sector donde se ubica la instalacion..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Etapas del Proceso -->
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+            3. Etapas del Proceso Productivo
+            <span class="toggle">&#9660;</span>
+        </div>
+        <div class="card-body">
+            <div id="etapas-container"></div>
+            <button class="btn-add" onclick="agregarEtapa()">+ Agregar Etapa</button>
+        </div>
+    </div>
+
+    <!-- 4. Materias Primas -->
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+            4. Materias Primas
+            <span class="toggle">&#9660;</span>
+        </div>
+        <div class="card-body">
+            <table class="dynamic-table">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Nombre</th>
+                        <th>Cantidad (kg)</th>
+                        <th>Almacenamiento</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="materias-primas-body"></tbody>
+            </table>
+            <button class="btn-add" onclick="agregarMateriaPrima()">+ Agregar Materia Prima</button>
+        </div>
+    </div>
+
+    <!-- 5. Maquinarias -->
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+            5. Maquinarias y Equipos
+            <span class="toggle">&#9660;</span>
+        </div>
+        <div class="card-body">
+            <table class="dynamic-table">
+                <thead>
+                    <tr>
+                        <th>Instalacion</th>
+                        <th>Nombre</th>
+                        <th>Cantidad</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="maquinarias-body"></tbody>
+            </table>
+            <button class="btn-add" onclick="agregarMaquinaria()">+ Agregar Maquinaria</button>
+        </div>
+    </div>
+
+    <!-- 6. Almacenamiento -->
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+            6. Tipo de Almacenamiento
+            <span class="toggle">&#9660;</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Almacenamiento en Racks</label>
+                    <textarea id="almacenamiento_racks" rows="3" placeholder="Descripcion del sistema de racks..."></textarea>
+                </div>
+            </div>
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Almacenamiento a Piso</label>
+                    <textarea id="almacenamiento_piso" rows="3" placeholder="Descripcion del almacenamiento a piso..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Control de Incendios -->
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+            7. Sistema de Control de Incendios
+            <span class="toggle">&#9660;</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row full">
+                <div class="form-group">
+                    <label>Descripcion de Extintores (un item por linea)</label>
+                    <textarea id="extintores_descripcion" rows="3" placeholder="10 extintores de PQS de 6 kg...&#10;La disposicion de estos equipos asegura..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Flujo de Camiones -->
+    <div class="card">
+        <div class="card-header" onclick="toggleCard(this)">
+            8. Flujo de Camiones
+            <span class="toggle">&#9660;</span>
+        </div>
+        <div class="card-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Furgonetas Diarias</label>
+                    <input type="number" id="furgonetas_diarias" placeholder="Ej: 2">
+                </div>
+                <div class="form-group">
+                    <label>Carga Total Diaria</label>
+                    <input type="text" id="carga_total_diaria" placeholder="Ej: 2 toneladas">
+                </div>
+            </div>
+            <table class="dynamic-table">
+                <thead>
+                    <tr>
+                        <th>Horario</th>
+                        <th>Cantidad</th>
+                        <th>Operacion</th>
+                        <th>Tiempo Est.</th>
+                        <th>Carga Prom.</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="flujo-camiones-body"></tbody>
+            </table>
+            <button class="btn-add" onclick="agregarFlujoCamion()">+ Agregar Horario</button>
+        </div>
+    </div>
+
+    <!-- Generar -->
+    <div class="actions">
+        <button class="btn btn-primary" onclick="generarDocumento()">Generar Documento .docx</button>
+    </div>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>Generando documento...</p>
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // Toggle card sections
+    function toggleCard(header) {
+        header.classList.toggle('collapsed');
+        const body = header.nextElementSibling;
+        body.classList.toggle('collapsed');
+    }
+
+    // Toast notifications
+    function showToast(msg, type = '') {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.className = 'toast ' + type;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 4000);
+    }
+
+    // ── Etapas del Proceso ──
+    function agregarEtapa(titulo = '', items = '') {
+        const container = document.getElementById('etapas-container');
+        const div = document.createElement('div');
+        div.className = 'etapa-card';
+        div.innerHTML = `
+            <div class="etapa-header">
+                <input type="text" class="etapa-titulo" placeholder="Nombre de la etapa" value="${escapeHtml(titulo)}">
+                <button class="btn-remove" onclick="this.parentElement.parentElement.remove()">Eliminar</button>
+            </div>
+            <textarea class="form-group" rows="3" placeholder="Items de la etapa (uno por linea)..."
+                style="width:100%;padding:0.5rem;border:1.5px solid #ddd;border-radius:6px;font-family:inherit;font-size:0.85rem;">${escapeHtml(items)}</textarea>
+        `;
+        container.appendChild(div);
+    }
+
+    // ── Materias Primas ──
+    function agregarMateriaPrima(tipo = '', nombre = '', cantidad = '', almacenamiento = '') {
+        const tbody = document.getElementById('materias-primas-body');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="text" class="mp-tipo" value="${escapeHtml(tipo)}" placeholder="Materia prima"></td>
+            <td><input type="text" class="mp-nombre" value="${escapeHtml(nombre)}" placeholder="Nombre"></td>
+            <td><input type="text" class="mp-cantidad" value="${escapeHtml(cantidad)}" placeholder="kg"></td>
+            <td><input type="text" class="mp-almacenamiento" value="${escapeHtml(almacenamiento)}" placeholder="Tipo"></td>
+            <td><button class="btn-remove" onclick="this.closest('tr').remove()">X</button></td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    // ── Maquinarias ──
+    function agregarMaquinaria(instalacion = '', nombre = '', numero = '') {
+        const tbody = document.getElementById('maquinarias-body');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="text" class="maq-instalacion" value="${escapeHtml(instalacion)}" placeholder="Bodega"></td>
+            <td><input type="text" class="maq-nombre" value="${escapeHtml(nombre)}" placeholder="Nombre"></td>
+            <td><input type="number" class="maq-numero" value="${escapeHtml(numero)}" placeholder="1"></td>
+            <td><button class="btn-remove" onclick="this.closest('tr').remove()">X</button></td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    // ── Flujo Camiones ──
+    function agregarFlujoCamion(horario = '', cantidad = '', operacion = '', tiempo = '', carga = '') {
+        const tbody = document.getElementById('flujo-camiones-body');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="text" class="fc-horario" value="${escapeHtml(horario)}" placeholder="08:00-09:30"></td>
+            <td><input type="text" class="fc-cantidad" value="${escapeHtml(cantidad)}" placeholder="1 vehiculo"></td>
+            <td><input type="text" class="fc-operacion" value="${escapeHtml(operacion)}" placeholder="Recepcion"></td>
+            <td><input type="text" class="fc-tiempo" value="${escapeHtml(tiempo)}" placeholder="60 min"></td>
+            <td><input type="text" class="fc-carga" value="${escapeHtml(carga)}" placeholder="1 ton"></td>
+            <td><button class="btn-remove" onclick="this.closest('tr').remove()">X</button></td>
+        `;
+        tbody.appendChild(tr);
+    }
+
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text || '';
+        return div.innerHTML;
+    }
+
+    // ── Recopilar datos del formulario ──
+    function recopilarDatos() {
+        const data = {};
+
+        // Empresa
+        data.empresa_nombre = document.getElementById('empresa_nombre').value;
+        data.empresa_rut = document.getElementById('empresa_rut').value;
+        data.empresa_direccion = document.getElementById('empresa_direccion').value;
+        data.empresa_comuna = document.getElementById('empresa_comuna').value;
+        data.empresa_region = document.getElementById('empresa_region').value;
+
+        // Actividad
+        data.actividad_principal = document.getElementById('actividad_principal').value;
+        data.descripcion_actividad = document.getElementById('descripcion_actividad').value;
+        data.codigo_documento = document.getElementById('codigo_documento').value;
+        data.personal_total = document.getElementById('personal_total').value;
+        data.superficie_terreno = document.getElementById('superficie_terreno').value;
+        data.superficie_construida = document.getElementById('superficie_construida').value;
+        data.coordenadas_gps = document.getElementById('coordenadas_gps').value;
+        data.descripcion_ubicacion = document.getElementById('descripcion_ubicacion').value;
+
+        // Etapas
+        data.etapas_proceso = [];
+        document.querySelectorAll('.etapa-card').forEach(card => {
+            const titulo = card.querySelector('.etapa-titulo').value;
+            const items = card.querySelector('textarea').value;
+            if (titulo) {
+                data.etapas_proceso.push({ titulo, items });
+            }
+        });
+
+        // Materias primas
+        data.materias_primas = [];
+        document.querySelectorAll('#materias-primas-body tr').forEach(tr => {
+            data.materias_primas.push({
+                tipo: tr.querySelector('.mp-tipo').value,
+                nombre: tr.querySelector('.mp-nombre').value,
+                cantidad_kg: tr.querySelector('.mp-cantidad').value,
+                tipo_almacenamiento: tr.querySelector('.mp-almacenamiento').value,
+            });
+        });
+
+        // Maquinarias
+        data.maquinarias = [];
+        document.querySelectorAll('#maquinarias-body tr').forEach(tr => {
+            data.maquinarias.push({
+                instalacion: tr.querySelector('.maq-instalacion').value,
+                nombre: tr.querySelector('.maq-nombre').value,
+                numero: tr.querySelector('.maq-numero').value,
+            });
+        });
+
+        // Almacenamiento
+        data.almacenamiento_racks = document.getElementById('almacenamiento_racks').value;
+        data.almacenamiento_piso = document.getElementById('almacenamiento_piso').value;
+
+        // Extintores
+        data.extintores_descripcion = document.getElementById('extintores_descripcion').value;
+
+        // Flujo camiones
+        data.furgonetas_diarias = document.getElementById('furgonetas_diarias').value;
+        data.carga_total_diaria = document.getElementById('carga_total_diaria').value;
+        data.flujo_camiones = [];
+        document.querySelectorAll('#flujo-camiones-body tr').forEach(tr => {
+            data.flujo_camiones.push({
+                horario: tr.querySelector('.fc-horario').value,
+                cantidad: tr.querySelector('.fc-cantidad').value,
+                operacion: tr.querySelector('.fc-operacion').value,
+                tiempo_estimado: tr.querySelector('.fc-tiempo').value,
+                carga_promedio: tr.querySelector('.fc-carga').value,
+            });
+        });
+
+        return data;
+    }
+
+    // ── Generar documento ──
+    async function generarDocumento() {
+        const data = recopilarDatos();
+
+        if (!data.empresa_nombre) {
+            showToast('Ingresa al menos el nombre de la empresa', 'error');
+            return;
+        }
+
+        const loading = document.getElementById('loading');
+        loading.classList.add('active');
+
+        try {
+            const response = await fetch('/generar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+            });
+
+            if (!response.ok) {
+                const err = await response.json();
+                throw new Error(err.error || 'Error generando documento');
+            }
+
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Memoria_${data.empresa_nombre.replace(/\s+/g, '_')}.docx`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast('Documento generado exitosamente', 'success');
+        } catch (err) {
+            showToast('Error: ' + err.message, 'error');
+        } finally {
+            loading.classList.remove('active');
+        }
+    }
+
+    // ── Cargar ejemplo ──
+    async function cargarEjemplo() {
+        try {
+            const response = await fetch('/cargar-ejemplo');
+            const data = await response.json();
+
+            // Empresa
+            document.getElementById('empresa_nombre').value = data.empresa.nombre;
+            document.getElementById('empresa_rut').value = data.empresa.rut;
+            document.getElementById('empresa_direccion').value = data.empresa.direccion;
+            document.getElementById('empresa_comuna').value = data.empresa.comuna;
+            document.getElementById('empresa_region').value = data.empresa.region;
+
+            // Actividad
+            document.getElementById('actividad_principal').value = data.actividad_principal || '';
+            document.getElementById('descripcion_actividad').value = data.descripcion_actividad || '';
+            document.getElementById('codigo_documento').value = data.codigo_documento || '';
+            document.getElementById('personal_total').value = data.personal_total || '';
+            document.getElementById('superficie_terreno').value = data.instalacion.superficie_terreno || '';
+            document.getElementById('superficie_construida').value = data.instalacion.superficie_construida || '';
+            document.getElementById('coordenadas_gps').value = data.instalacion.coordenadas_gps || '';
+            document.getElementById('descripcion_ubicacion').value = data.instalacion.descripcion_ubicacion || '';
+
+            // Etapas
+            document.getElementById('etapas-container').innerHTML = '';
+            (data.etapas_proceso || []).forEach(e => {
+                agregarEtapa(e.titulo, (e.items || []).join('\n'));
+            });
+
+            // Materias primas
+            document.getElementById('materias-primas-body').innerHTML = '';
+            (data.materias_primas || []).forEach(mp => {
+                agregarMateriaPrima(mp.tipo, mp.nombre, mp.cantidad_kg, mp.tipo_almacenamiento);
+            });
+
+            // Maquinarias
+            document.getElementById('maquinarias-body').innerHTML = '';
+            (data.maquinarias || []).forEach(maq => {
+                agregarMaquinaria(maq.instalacion, maq.nombre, maq.numero);
+            });
+
+            // Almacenamiento
+            document.getElementById('almacenamiento_racks').value = data.almacenamiento_racks || '';
+            document.getElementById('almacenamiento_piso').value = data.almacenamiento_piso || '';
+
+            // Extintores
+            document.getElementById('extintores_descripcion').value = (data.extintores_descripcion || []).join('\n');
+
+            // Flujo
+            document.getElementById('furgonetas_diarias').value = data.furgonetas_diarias || '';
+            document.getElementById('carga_total_diaria').value = data.carga_total_diaria || '';
+            document.getElementById('flujo-camiones-body').innerHTML = '';
+            (data.flujo_camiones || []).forEach(fc => {
+                agregarFlujoCamion(fc.horario, fc.cantidad, fc.operacion, fc.tiempo_estimado, fc.carga_promedio);
+            });
+
+            showToast('Ejemplo cargado correctamente', 'success');
+        } catch (err) {
+            showToast('Error cargando ejemplo: ' + err.message, 'error');
+        }
+    }
+</script>
+
+</body>
+</html>
