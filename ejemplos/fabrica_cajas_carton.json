@@ -1,0 +1,150 @@
+{
+  "empresa": {
+    "nombre": "JONGCHUNE YU",
+    "rut": "23.043.960-5",
+    "direccion": "Camino Santa Marta Nº 621",
+    "comuna": "Maipú",
+    "region": "Región Metropolitana"
+  },
+  "instalacion": {
+    "superficie_terreno": "12.305,00 m²",
+    "superficie_construida": "3.562,09 m²",
+    "coordenadas_gps": "-33.53305213018183, -70.75342680378087",
+    "descripcion_ubicacion": "Esta ubicación se encuentra en un sector con infraestructura adecuada para el desarrollo de actividades industriales y comerciales, con accesibilidad a vías principales que facilitan la logística y el transporte de insumos y productos."
+  },
+  "codigo_documento": "CI: 20250322-122",
+  "actividad_principal": "Fábrica de cajas de cartón",
+  "personal_total": 40,
+  "horario_trabajo": "",
+  "descripcion_actividad": "La actividad proyectada en la instalación corresponde a la fabricación de cajas y embalajes de cartón corrugado y/o cartón plegadizo, destinados a uso industrial, comercial y logístico. De manera complementaria, el proyecto contempla áreas de apoyo tales como bodegas de insumos, áreas de productos terminados y una oficina administrativa sin atención de público.",
+  "descripcion_procesos": [
+    "La operación de la instalación incluye las siguientes etapas:"
+  ],
+  "etapas_proceso": [
+    {
+      "titulo": "Recepción de Materias Primas",
+      "items": [
+        "Las materias primas, tales como bobinas de papel, planchas de cartón, adhesivos y otros insumos, ingresan a la planta mediante transporte de carga autorizado.",
+        "Se verifica la cantidad, estado físico, rotulación y concordancia con guías de despacho y órdenes de compra.",
+        "Los insumos son descargados en zonas habilitadas y trasladados a las áreas de almacenamiento correspondientes."
+      ]
+    },
+    {
+      "titulo": "Almacenamiento de Insumos",
+      "items": [
+        "Las materias primas permanecen en bodega hasta su utilización en el proceso productivo.",
+        "El almacenamiento se realiza de manera ordenada, segregando los insumos según tipo, formato y frecuencia de uso.",
+        "Se asegura la estabilidad de las cargas, ventilación adecuada y accesibilidad para el abastecimiento continuo de la línea de producción."
+      ]
+    },
+    {
+      "titulo": "Proceso de Fabricación de Cajas de Cartón",
+      "items": [
+        "Las materias primas son alimentadas a las líneas de producción, donde se realizan procesos de corte, troquelado, plegado, pegado y/o armado de cajas.",
+        "Las operaciones se efectúan mediante maquinaria industrial específica, operada por personal capacitado.",
+        "El proceso se desarrolla bajo condiciones controladas, asegurando uniformidad dimensional y resistencia estructural de los productos."
+      ]
+    },
+    {
+      "titulo": "Control de Calidad",
+      "items": [
+        "Las cajas fabricadas son sometidas a inspecciones visuales y dimensionales para verificar cumplimiento de especificaciones técnicas.",
+        "Se controlan parámetros como resistencia, medidas, armado y terminaciones.",
+        "Los productos no conformes son segregados para reproceso o disposición según procedimientos internos."
+      ]
+    },
+    {
+      "titulo": "Almacenamiento de Productos Terminados",
+      "items": [
+        "Las cajas terminadas son trasladadas a la bodega de productos finales.",
+        "El almacenamiento se realiza de forma ordenada, en pallets o unidades apiladas, diferenciando por tipo de producto, cliente o destino.",
+        "Se mantiene trazabilidad mediante identificación de lotes y registros de producción."
+      ]
+    },
+    {
+      "titulo": "Administración y Gestión Interna",
+      "items": [
+        "La oficina administrativa gestiona los procesos de producción, inventarios, control de calidad y despacho.",
+        "No existe atención de público, destinándose exclusivamente a labores administrativas, planificación y control.",
+        "Se mantienen registros físicos y digitales que aseguran la trazabilidad de insumos y productos terminados."
+      ]
+    },
+    {
+      "titulo": "Despacho de Productos",
+      "items": [
+        "Los productos terminados son preparados y consolidados en la zona de carga.",
+        "El despacho se realiza mediante camiones de transporte, de acuerdo con requerimientos de clientes y programación logística.",
+        "La salida de productos se controla mediante guías de despacho y registros internos de egreso."
+      ]
+    }
+  ],
+  "materias_primas": [
+    {
+      "numero": 1,
+      "tipo": "Materia prima",
+      "nombre": "Planchas de cartón",
+      "cantidad_kg": "25.000",
+      "tipo_almacenamiento": "Estantes"
+    },
+    {
+      "numero": 2,
+      "tipo": "Materia prima",
+      "nombre": "Cartón",
+      "cantidad_kg": "15.000",
+      "tipo_almacenamiento": "Estantes"
+    }
+  ],
+  "almacenamiento_racks": "El almacenamiento en racks sobre pallets consiste en la disposición de materiales sobre estanterías metálicas diseñadas para soportar cargas pesadas, permitiendo una organización eficiente del espacio. Los racks deben estar anclados al suelo o pared para evitar volcamiento y contar con señalización visible de su capacidad de carga. Se tienen 2,4 metros de ancho en pasillos y 5 metros de altura máxima. Los pallets utilizados deben estar en buen estado, sin roturas ni elementos sueltos que comprometan la estabilidad de la carga. Para la seguridad contra incendios, se debe garantizar que los productos almacenados no bloqueen accesos ni equipos de emergencia, además de mantener una separación mínima de 50 cm con los rociadores automáticos si los hay. Los racks deben ser inspeccionados periódicamente para detectar deformaciones o daños estructurales.",
+  "almacenamiento_piso": "El almacenamiento a piso consiste en la disposición de pallets o materiales directamente sobre el suelo, delimitando áreas específicas dentro de la bodega. Se debe garantizar que el apilamiento sea estable y seguro, evitando que las cargas superen los 2 metros de altura, salvo que existan sistemas de retención adecuados. Los pasillos de circulación para maquinaria deben tener un mínimo de 2,4 metros de ancho, mientras que los pasillos peatonales y de transpaletas deben ser de al menos 1,2 metros. Se debe mantener una distancia mínima de 60 cm con luminarias o fuentes de calor para evitar riesgos de incendio. Además, el suelo debe ser radier liso y sin fisuras, asegurando una superficie adecuada para la manipulación segura de los pallets. La señalización de las zonas de almacenamiento es obligatoria y se deben realizar inspecciones regulares para verificar el estado de los materiales almacenados.",
+  "maquinarias": [
+    {
+      "instalacion": "Bodega",
+      "nombre": "Máquinas troqueladoras",
+      "numero": 3
+    },
+    {
+      "instalacion": "Bodega",
+      "nombre": "Transpaletas",
+      "numero": 2
+    }
+  ],
+  "extintores_descripcion": [
+    "10 extintores de PQS de 6 kg con un potencial de extinción de 10A:40BC, ubicados en accesos, pasillos, zonas de circulación y área de bodegaje.",
+    "La disposición de estos equipos asegura que la distancia máxima de recorrido hasta un extintor no supere los 15 metros, permitiendo una rápida respuesta ante un conato de incendio."
+  ],
+  "flujo_camiones": [
+    {
+      "horario": "08:00 - 09:30",
+      "cantidad": "1 vehículo",
+      "operacion": "Recepción de insumos",
+      "tiempo_estimado": "60 min",
+      "carga_promedio": "1 ton"
+    },
+    {
+      "horario": "09:30 - 11:00",
+      "cantidad": "1 vehículo",
+      "operacion": "Despacho de productos",
+      "tiempo_estimado": "45 min",
+      "carga_promedio": "5 ton"
+    }
+  ],
+  "furgonetas_diarias": 2,
+  "carga_total_diaria": "2 toneladas",
+  "revisiones": [
+    {
+      "revision": "A",
+      "fecha": "22-12-2025",
+      "emitido_para": "Emitido para revisión Interna"
+    },
+    {
+      "revision": "B",
+      "fecha": "24-12-2025",
+      "emitido_para": "Emitido para aprobación Cliente"
+    },
+    {
+      "revision": "0",
+      "fecha": "24-12-2025",
+      "emitido_para": "Emitido para ingreso Servicio"
+    }
+  ]
+}

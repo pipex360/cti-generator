@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+output_*.docx
+memoria_*.docx
+*.egg-info/
+dist/
+build/
